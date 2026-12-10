@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 200" fill="none">
+  <!-- 판다 증명사진: 정면, 머리와 어깨만 -->
+  <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+  <g filter="url(#rough)">
+    <path d="M8 202 C 10 160, 38 132, 75 132 C 112 132, 140 160, 142 202 Z" fill="#FBFAF7"/>
+    <path d="M8 202 C 10 172, 26 154, 46 147 C 56 162, 58 182, 56 202 Z" fill="#111"/>
+    <path d="M142 202 C 140 172, 124 154, 104 147 C 94 162, 92 182, 94 202 Z" fill="#111"/>
+    <path d="M24 58 C 22 46, 34 38, 44 42 C 53 46, 53 58, 46 63 C 38 68, 26 66, 24 58 Z" fill="#111"/>
+    <path d="M126 58 C 128 46, 116 38, 106 42 C 97 46, 97 58, 104 63 C 112 68, 124 66, 126 58 Z" fill="#111"/>
+    <path d="M28 96 C 28 66, 48 50, 75 50 C 102 50, 122 66, 122 96 C 122 122, 102 138, 75 138 C 48 138, 28 122, 28 96 Z" fill="#FBFAF7"/>
+    <path d="M46 92 C 48 84, 58 82, 63 88 C 69 96, 66 110, 57 111 C 49 112, 44 100, 46 92 Z" fill="#111"/>
+    <path d="M104 92 C 102 84, 92 82, 87 88 C 81 96, 84 110, 93 111 C 101 112, 106 100, 104 92 Z" fill="#111"/>
+    <circle cx="57" cy="95" r="2.4" fill="#FBFAF7"/>
+    <circle cx="93" cy="95" r="2.4" fill="#FBFAF7"/>
+    <path d="M69 112 C 71 108, 79 108, 81 112 C 81 116, 69 117, 69 112 Z" fill="#111"/>
+    <path d="M71 122 h8" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <path d="M130 30 C 137 40, 137 46, 130 48 C 123 46, 123 40, 130 30 Z" fill="#1100ff"/>
+</svg>

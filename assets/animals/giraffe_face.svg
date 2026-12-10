@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- 기린 프로필: 정면 얼굴, 뿔 두 개와 무늬 -->
+  <defs><filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+  <g filter="url(#r)">
+    <path d="M40 26 L 37 11 M60 26 L 63 11" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="37" cy="10" r="5" fill="#111"/><circle cx="63" cy="10" r="5" fill="#111"/>
+    <path d="M28 32 C 18 26, 8 28, 6 34 C 14 38, 22 38, 30 36 Z" fill="#FBFAF7"/>
+    <path d="M72 32 C 82 26, 92 28, 94 34 C 86 38, 78 38, 70 36 Z" fill="#FBFAF7"/>
+    <path d="M26 46 C 24 30, 36 20, 50 20 C 64 20, 76 30, 74 46 C 73 56, 70 62, 70 70 C 70 84, 62 92, 50 92 C 38 92, 30 84, 30 70 C 30 62, 27 56, 26 46 Z" fill="#FBFAF7"/>
+    <path d="M44 24 l8 -1 l3 6 l-6 4 l-6 -3 Z" fill="#111"/>
+    <path d="M28 40 l6 -2 l3 6 l-5 4 l-4 -3 Z" fill="#111"/>
+    <path d="M66 38 l6 2 l0 7 l-6 2 l-3 -6 Z" fill="#111"/>
+    <path d="M34 50 C 37 54, 42 54, 44 50" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+    <path d="M56 50 C 58 54, 63 54, 66 50" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="43" cy="78" rx="2.8" ry="2" fill="#111"/><ellipse cx="57" cy="78" rx="2.8" ry="2" fill="#111"/>
+    <path d="M46 86 h8" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

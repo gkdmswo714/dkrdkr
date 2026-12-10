@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 40 236 122" fill="none">
+  <!-- 오리: 몸은 앉은 채로, 목이 축 늘어져 부리를 바닥에 박음 -->
+  <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
+  <g filter="url(#rough)">
+    <ellipse cx="150" cy="148" rx="15" ry="5" fill="#111"/>
+    <ellipse cx="178" cy="148" rx="15" ry="5" fill="#111"/>
+    <path d="M100 112 C 98 84, 132 70, 170 72 C 198 74, 214 80, 230 68 C 234 86, 228 104, 222 116 C 218 136, 198 146, 162 146 C 126 146, 102 136, 100 112 Z" fill="#FBFAF7"/>
+    <path d="M150 92 C 170 86, 198 90, 214 100 C 206 116, 186 124, 162 122 C 146 120, 138 104, 150 92 Z" fill="#E6E4DE"/>
+    <path d="M108 96 C 90 97, 72 106, 62 120 L 74 134 C 84 122, 98 118, 114 120 Z" fill="#FBFAF7"/>
+    <path d="M30 128 C 30 114, 42 106, 56 106 C 72 106, 80 116, 80 128 C 80 140, 70 146, 56 146 C 42 146, 30 140, 30 128 Z" fill="#FBFAF7"/>
+    <path d="M34 134 C 22 133, 10 138, 10 145 C 12 151, 30 150, 42 145 Z" fill="#111"/>
+    <path d="M50 124 C 53 128, 59 128, 62 124" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M74 80 C 82 91, 82 98, 74 100 C 66 98, 66 91, 74 80 Z" fill="#1100ff"/>
+</svg>

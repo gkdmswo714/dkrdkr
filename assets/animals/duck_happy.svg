@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <!-- 행복한 오리: 알림을 받고 신난 얼굴 (이야기에서 유일하게 밝은 순간) -->
+  <defs><filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+  <g filter="url(#r)">
+    <path d="M54 22 C 56 12, 66 12, 66 20 C 70 14, 78 17, 73 25 Z" fill="#FBFAF7"/>
+    <ellipse cx="60" cy="58" rx="36" ry="35" fill="#FBFAF7"/>
+    <path d="M38 70 C 38 64, 48 62, 60 62 C 72 62, 82 64, 82 70 C 82 78, 72 82, 60 82 C 48 82, 38 78, 38 70 Z" fill="#111"/>
+    <path d="M44 74 C 52 80, 68 80, 76 74 C 70 86, 50 86, 44 74 Z" fill="#E6E4DE"/>
+    <path d="M38 52 C 41 45, 49 45, 52 52" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M68 52 C 71 45, 79 45, 82 52" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <path d="M14 28 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" fill="#1100ff"/>
+  <path d="M104 14 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#1100ff"/>
+  <path d="M106 64 l2 4 l4 2 l-4 2 l-2 4 l-2 -4 l-4 -2 l4 -2 Z" fill="#1100ff"/>
+</svg>

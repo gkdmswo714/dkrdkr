@@ -1,0 +1,150 @@
+/* ==========================================================
+ * 네 동물 나열 (js/lineup.js) — 흰 배경 / 납작한 흑백 동물 / Pretendard
+ * ========================================================== */
+.lu-scene { position: relative; background: #fff; }
+.lu-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(28px, 7vh, 72px); padding: 0 20px;
+}
+
+/* 문장 */
+.lu-title, .lu-next {
+  margin: 0; text-align: center; word-break: keep-all;
+  font-family: var(--dc-font, "Pretendard Variable", Pretendard, sans-serif);
+  font-size: clamp(20px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.45;
+  color: inherit; opacity: 0; will-change: opacity, transform;
+}
+/* "이들은 모두 피해자입니다." / "다음은 누구의 이야기를 들어볼까요?" — 대화 끝 문장과 같은 이탤릭 */
+.lu-title { font-style: italic; font-weight: 500; }
+.lu-next {
+  position: absolute; left: 50%; width: min(90vw, 720px);
+  font-size: clamp(17px, 1.9vw, 24px); font-weight: 600; color: inherit;   /* 예전: 파랑 */
+  transform: translate(-50%, 0);
+}
+
+/* 동물 줄 */
+.lu-row {
+  display: grid; grid-template-columns: repeat(var(--n), clamp(120px, 18vw, 240px));
+  gap: clamp(12px, 3vw, 48px); align-items: end;
+}
+.lu-slot { position: relative; }
+.lu-slot.is-first { z-index: 2; }   /* 가운데로 올 때 흐려진 동물들 위로 */
+.lu-move {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: center;
+  transform-origin: 50% 40%; will-change: transform, opacity;
+}
+.lu-scene.can-pick .lu-slot.on .lu-move { cursor: pointer; }
+.lu-move:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; border-radius: 12px; }
+.lu-fig { display: block; position: relative; }
+/* 고를 수 있을 때 마우스를 올리면 살짝 들림 */
+@media (hover: hover) {
+  .lu-scene.can-pick:not(.is-focus) .lu-slot.on .lu-move:hover .lu-fig img { transform: translateY(-6px); }
+}
+.lu-fig img { transition: transform .25s ease, filter .5s ease, opacity .5s ease; }
+
+/* 동물 위 말풍선 (lineup.says). 마우스를 올리면 보임, 휴대폰은 처음부터 모두 */
+.lu-say {
+  position: absolute; left: 50%; bottom: calc(100% + 4px); z-index: 3;
+  width: max-content; max-width: min(240px, 44vw); padding: 8px 12px; border-radius: 14px;
+  background: #fff; color: #000; box-shadow: 0 0 0 1.2px #000;
+  font-family: var(--dc-sys, -apple-system, sans-serif); font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  word-break: keep-all; pointer-events: none;
+  opacity: 0; transform: translate(-50%, 6px) scale(.94); transform-origin: 50% 100%;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.2, 1.4, .4, 1);
+}
+.lu-say::after {   /* 꼬리 */
+  content: ""; position: absolute; left: 50%; top: 100%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  background: #fff; box-shadow: 1.2px 1.2px 0 0 #000; transform: rotate(45deg);
+}
+@media (hover: hover) {
+  .lu-scene:not(.is-focus) .lu-slot.on .lu-move:hover .lu-say,
+  .lu-scene:not(.is-focus) .lu-slot.on .lu-move:focus-visible .lu-say { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (hover: none) {
+  .lu-scene:not(.is-focus) .lu-slot.on .lu-say { opacity: 1; transform: translate(-50%, 0); transition-delay: .45s; }
+  .lu-say { font-size: 11px; padding: 6px 9px; max-width: 42vw; }
+}
+.lu-scene.is-night .lu-say { opacity: 0 !important; }
+.lu-fig { width: 100%; opacity: 0; transform: translateY(-36px); transform-origin: 50% 100%; transition: opacity .3s ease, transform .3s ease; }
+.lu-fig img { display: block; width: 100%; height: auto; }
+.lu-name {
+  font-family: var(--dc-sys, -apple-system, sans-serif); font-size: 13px; letter-spacing: 0;
+  color: inherit; opacity: 0; transition: opacity .3s ease;
+}
+
+/* 놓임: 위에서 살짝 떨어져 바닥에 철퍼덕 (눌렸다가 돌아옴) */
+.lu-slot.on .lu-fig { opacity: 1; transform: none; animation: luLand .62s cubic-bezier(.35, 0, .4, 1) both; }
+.lu-slot.on .lu-name { opacity: .55; transition-delay: .25s; }
+/* 가운데로 오기 시작하면 이름은 모두 숨김 */
+.lu-scene.is-focus .lu-name { opacity: 0; transition-delay: 0s; }
+@keyframes luLand {
+  0%   { opacity: 0; transform: translateY(-46px); }
+  45%  { opacity: 1; transform: translateY(0) scale(1, 1); }
+  60%  { transform: translateY(0) scale(1.1, .84); }
+  78%  { transform: translateY(0) scale(.97, 1.04); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 모바일: 2×2 */
+@media (max-width: 600px) {
+  .lu-row { grid-template-columns: repeat(2, minmax(0, 38vw)); row-gap: 28px; }
+  .lu-stage { gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lu-fig { transform: none; transition: opacity .4s ease; }
+  .lu-slot.on .lu-fig { animation: none; }
+}
+
+/* ---------- 인물 사이 전환 (handoff): 처음부터 다 놓여 있음 ---------- */
+.lu-scene--handoff .lu-fig { opacity: 1; transform: none; animation: none !important; }
+.lu-scene--handoff .lu-name, .lu-scene--hub .lu-name { opacity: .55; transition-delay: 0s; }
+.lu-scene--handoff.is-focus .lu-name, .lu-scene--hub.is-focus .lu-name { opacity: 0; }
+.lu-scene--hub .lu-fig { opacity: 1; transform: none; animation: none !important; }
+.lu-from { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+/* 이야기가 끝난 인물: 회색 + 작은 체크 */
+.lu-scene.is-checked .lu-slot.is-done .lu-fig img { filter: grayscale(1); opacity: .35; }
+.lu-check {
+  position: absolute; right: 4%; top: -4%;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #000; color: #fff; font: 700 14px/1 var(--dc-sys, -apple-system, sans-serif);   /* 예전: 파랑 */
+  opacity: 0; transform: scale(.4);
+  transition: opacity .2s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.lu-scene.is-checked .lu-slot.is-done .lu-check { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lu-check, .lu-fig img { transition: none; }
+}
+
+/* 모바일: 말풍선이 위 줄 동물에 겹치지 않게 줄 간격을 넓힘 */
+@media (max-width: 600px) and (hover: none) {
+  .lu-row { row-gap: 64px; margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu-say { transition: none; }
+}
+
+/* 외전(기린): 오른쪽에 점선으로 따로 떨어져 섬 + 이름 위 '★ 외전' */
+.lu-slot.is-epilogue { margin-left: clamp(16px, 3vw, 48px); }
+.lu-slot.is-epilogue::before {
+  content: ""; position: absolute; top: 4%; bottom: 0; left: calc(-1 * clamp(14px, 3vw, 48px));
+  border-left: 1.5px dashed currentColor; opacity: 0; transition: opacity .4s ease .3s;
+}
+.lu-slot.is-epilogue.on::before { opacity: .3; }
+.lu-scene.is-focus .lu-slot.is-epilogue::before { opacity: 0; transition-delay: 0s; }
+.lu-name { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.lu-side { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 600px) {
+  .lu-slot.is-epilogue { margin-left: 14px; }
+  .lu-slot.is-epilogue::before { left: -14px; }
+}
+
+/* 동물을 누른 뒤: 고른 동물이 가운데로 부드럽게 오고, 나머지는 흐려지고, 아래 문장이 떠오름 */
+.lu-scene.is-picked .lu-move { transition: transform .9s cubic-bezier(.45, 0, .2, 1), opacity .6s ease; }
+.lu-scene.is-picked .lu-next, .lu-scene.is-picked .lu-title { transition: opacity .5s ease .25s, transform .5s ease .25s; }
+.lu-scene.is-picked .lu-move:hover { translate: none; }
+@media (prefers-reduced-motion: reduce) { .lu-scene.is-picked .lu-move, .lu-scene.is-picked .lu-next { transition: none; } }

@@ -1,0 +1,135 @@
+/* ------------------------------------------------------------
+ * ARCHIVE (메인 로비) + 인물 상세 페이지
+ * ---------------------------------------------------------- */
+(function () {
+  'use strict';
+  const { esc, pad } = App;
+  const normalize = (s) => String(s ?? '').toLowerCase().replace(/\s+/g, '');
+
+  /* ================= ARCHIVE ================= */
+  function rowHTML(p) {
+    const search = normalize([p.project, p.type, p.client, p.year].join(' '));
+    return (
+      `<li data-search="${esc(search)}">` +
+        `<a class="row" href="#/p/${esc(p.id)}" data-go data-door>` +
+          '<span class="cell cell--project">' +
+            `<span class="proj-default">${esc(p.project)}</span>` +
+            `<span class="proj-quote">${esc(p.hoverQuote || p.project)}</span>` +
+          '</span>' +
+          `<span class="cell cell--type">${esc(p.type)}</span>` +
+          `<span class="cell cell--client">${esc(p.client)}</span>` +
+          `<span class="cell cell--year">${esc(p.year)}</span>` +
+        '</a>' +
+      '</li>'
+    );
+  }
+
+  App.route('archive', (root, _params, data) => {
+    const people = data.people || [];
+    root.innerHTML = `
+      <section class="archive">
+        <div class="archive-top">
+          <label class="search">
+            <span class="search-label">SEARCH</span>
+            <input type="search" class="search-input" autocomplete="off" spellcheck="false"
+                   placeholder="PROJECT, TYPE, CLIENT, YEAR" aria-label="Search archive">
+            <span class="search-count">(${pad(people.length)})</span>
+          </label>
+          <div class="row row--head" aria-hidden="true">
+            <span class="cell cell--project">PROJECT</span>
+            <span class="cell cell--type">TYPE</span>
+            <span class="cell cell--client">CLIENT</span>
+            <span class="cell cell--year">YEAR</span>
+          </div>
+        </div>
+        <ul class="rows">${people.map(rowHTML).join('')}</ul>
+        <p class="archive-empty" hidden>NO RESULTS</p>
+        <div class="archive-foot">
+          <span>${people.length} PROJECTS — ALL DELIVERED ON TIME.</span>
+          <a class="link-inv" href="#/delivery" data-go>DELIVERY →</a>
+        </div>
+      </section>`;
+
+    const input = root.querySelector('.search-input');
+    const count = root.querySelector('.search-count');
+    const empty = root.querySelector('.archive-empty');
+    const items = [...root.querySelectorAll('.rows li')];
+
+    input.addEventListener('input', () => {
+      const q = normalize(input.value);
+      let n = 0;
+      items.forEach((li) => {
+        const hit = !q || li.dataset.search.includes(q);
+        li.hidden = !hit;
+        if (hit) n++;
+      });
+      count.textContent = `(${pad(n)})`;
+      empty.hidden = n > 0;
+    });
+
+    // "/" 키로 검색창 포커스
+    const onKey = (e) => {
+      if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  });
+
+  /* ================= DETAIL ================= */
+  function galleryHTML(rows = []) {
+    let n = 0;
+    return rows.map((row) => {
+      const cols = Math.min(3, Math.max(1, Number(row.layout) || 1));
+      const figs = (row.items || []).map((it) => {
+        n++;
+        return (
+          '<figure class="reveal">' +
+            App.media(it, `IMAGE ${pad(n)}`) +
+            (it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : '') +
+          '</figure>'
+        );
+      }).join('');
+      return `<div class="grid grid--${cols}">${figs}</div>`;
+    }).join('');
+  }
+
+  App.route('p', (root, [id], data) => {
+    const people = data.people || [];
+    const i = people.findIndex((p) => String(p.id) === String(id));
+    if (i < 0) {
+      root.innerHTML = '<section class="notfound"><p>PROJECT NOT FOUND</p><a class="link-inv" href="#/archive" data-go>← ARCHIVE</a></section>';
+      return;
+    }
+    const p = people[i];
+    const next = people[i + 1];
+
+    root.innerHTML = `
+      <article class="detail">
+        <section class="case">
+          <div class="case-row">
+            <span>${pad(i + 1)}/${pad(people.length)}</span>
+            <h1 class="case-title">${esc(p.project)}</h1>
+            <span class="case-meta">${esc(p.type)}</span>
+            <span class="case-meta">${esc(p.client)}</span>
+            <span class="case-meta">${esc(p.year)}</span>
+            <button class="case-open" type="button" aria-haspopup="dialog" aria-controls="sidePanel">증언 보기 ↗</button>
+          </div>
+          ${p.hoverQuote ? `<p class="case-quote">${esc(p.hoverQuote)}</p>` : ''}
+        </section>
+
+        <section class="gallery">${galleryHTML(p.gallery)}</section>
+
+        ${next
+          ? `<a class="next" href="#/p/${esc(next.id)}" data-go data-door>
+               <span>NEXT PROJECT →</span><strong>${esc(next.project)}</strong></a>`
+          : `<a class="next" href="#/delivery" data-go>
+               <span>NEXT →</span><strong>납품</strong></a>`}
+      </article>`;
+
+    root.querySelector('.case-open').addEventListener('click', () => Panel.openTestimony(p));
+    // 문이 열리고 나면 증언 패널이 바로 열림 (닫으면 아래 작업 이미지를 스크롤해서 볼 수 있음)
+    const autoOpen = setTimeout(() => { if (root.contains(root.querySelector('.case'))) Panel.openTestimony(p); }, App.reduceMotion() ? 0 : 650);
+    const stopReveal = App.observeReveal(root);
+    return () => { clearTimeout(autoOpen); stopReveal(); };
+  });
+})();

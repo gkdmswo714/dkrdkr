@@ -1,0 +1,95 @@
+/* ==========================================================
+ * 사이트 공통 작은 장치 (js/ui.js, js/flow.js)
+ *   색 규칙: 흰색 · 검정 · 회색 단계 · #1100ff(갑의 것: 클라이언트 메시지, 알림, 카운터 숫자)만
+ * ========================================================== */
+:root { --gap-key: #1100ff; }   /* 갑의 색 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- 안내 알약 "스크롤해서 계속 보기 ↓" (흰 바탕 검은 글씨, 화살표만 파랑) ---------- */
+.cue-pill {
+  display: inline-flex; align-items: center; gap: 7px; margin: 0;
+  padding: 7px 14px 7px 16px; border-radius: 999px;
+  background: #fff; color: #000;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 6px 18px rgba(0, 0, 0, .1);
+  font-family: var(--dc-sys, -apple-system, sans-serif); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+}
+.cue-arrow { display: inline-block; color: var(--gap-key); font-size: 1.1em; animation: cueBob 1.5s ease-in-out infinite; }
+@keyframes cueBob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+/* 검은 배경 장면: 흰색 버전 */
+.cue-pill.is-dark, .is-dark > .cue-pill {
+  background: rgba(255, 255, 255, .08); color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35);
+}
+.cue-pill.is-dark .cue-arrow, .is-dark > .cue-pill .cue-arrow { color: #fff; }
+
+/* 4초 멈추면 뜨는 공통 안내 (화면 가운데 아래) */
+.hint {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 900;
+  transform: translate(-50%, 10px); opacity: 0; pointer-events: none;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.hint.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 받은 연락 카운터 (왼쪽 아래) ---------- */
+.cnt {
+  position: fixed; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 900;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .86); color: #000;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+  font-family: var(--dc-sys, -apple-system, sans-serif); font-size: 12px; font-weight: 500; letter-spacing: 0;
+  opacity: 0; pointer-events: none; transition: opacity .4s ease, background-color .4s, color .4s;
+}
+.cnt.on { opacity: 1; }
+.cnt b { display: inline-block; min-width: 1.2em; text-align: center; color: var(--gap-key); font-weight: 800; font-variant-numeric: tabular-nums; }
+.cnt b.bump { animation: cntBump .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes cntBump { 40% { transform: scale(1.45); } }
+.cnt.is-dark { background: rgba(30, 30, 32, .7); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
+.cnt.is-dark b { color: #fff; text-decoration: underline; text-decoration-color: var(--gap-key); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* 대화(메시지 앱) 화면에서는 말풍선·입력창과 겹치지 않게 왼쪽 위로 */
+html.in-chat .cnt { bottom: auto; top: 14px; }
+
+/* 동물 그림은 흑백 (그림 파일 속 파란 땀방울 등도 회색으로). 원래 색으로 보려면 이 줄을 지우면 됨 */
+/* (동물 그림 흑백 처리는 없앰 — 원래 색 그대로) */
+
+/* ==========================================================
+ * 아웃트로 (js/flow.js)
+ * ========================================================== */
+.ed { position: relative; background: #fff; color: #000; font-family: var(--dc-font, "Pretendard Variable", Pretendard, sans-serif); }
+.ed-from { width: 100%; }
+.ed-count {
+  min-height: 100vh; min-height: 100svh; padding: 0 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center;
+}
+.ed-count-t { font-size: clamp(18px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.5; word-break: keep-all; }
+.ed-count-n { font-size: clamp(64px, 12vw, 180px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.ed-count-n b { color: var(--gap-key); font-variant-numeric: tabular-nums; }
+.ed-last {
+  min-height: 100vh; min-height: 100svh; padding: 10vh 20px 24vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+}
+.ed-noti { position: relative; width: min(480px, 100%); font-size: var(--dc-fs, 16px); padding-right: 80px; }
+.ed-reply {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  height: 30px; padding: 0 13px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #000; color: #fff; font: 600 13px/1 var(--dc-sys, -apple-system, sans-serif); letter-spacing: 0;
+}
+.ed-reply:hover { background: #333; }
+.ed-reply:focus-visible { outline: 3px solid rgba(0, 0, 0, .3); outline-offset: 2px; }
+.ed-chat { width: min(480px, 100%); display: flex; flex-direction: column; gap: 10px; font-family: var(--dc-sys, -apple-system, sans-serif); }
+.ed-chat[hidden] { display: none; }
+.ed-list { display: flex; flex-direction: column; gap: 6px; font-size: clamp(15px, 1.3vw, 18px); }
+.ed-input { width: 100% !important; padding: 0 !important; }
+.ed-field { display: block; cursor: text; }
+.ed-in { width: 100%; border: 0; outline: 0; background: none; padding: 0; font: inherit; color: inherit; }
+.ed-in::placeholder { color: rgba(0, 0, 0, .3); }
+.ed-input.sent .ed-in { color: rgba(0, 0, 0, .3); }
+.ed-send { border: 0; cursor: pointer; }
+.ed-line { font-size: clamp(16px, 1.6vw, 20px); color: rgba(0, 0, 0, .55); text-align: center; word-break: keep-all; }
+.ed .sr { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+.ed .sr.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cue-arrow, .cnt b.bump { animation: none; }
+  .hint, .cnt, .ed .sr { transition: none; }
+}

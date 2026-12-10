@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- 오리 표정: 뿌듯 (계약일) — 동그란 눈, 다문 부리 -->
+  <defs><filter id="r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+  <g filter="url(#r)">
+    <path d="M44 16 C 46 8, 54 8, 55 15 C 58 10, 64 12, 61 19 Z" fill="#FBFAF7"/>
+    <ellipse cx="50" cy="50" rx="34" ry="33" fill="#FBFAF7"/>
+    <path d="M30 62 C 30 56, 40 54, 50 54 C 60 54, 70 56, 70 62 C 70 72, 60 78, 50 78 C 40 78, 30 72, 30 62 Z" fill="#111"/>
+    <path d="M42 62 C 44 60, 46 60, 47 62 M53 62 C 54 60, 56 60, 58 62" stroke="#FBFAF7" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="36" cy="44" r="4.2" fill="#111"/>
+    <circle cx="64" cy="44" r="4.2" fill="#111"/>
+    <circle cx="37.4" cy="42.6" r="1.2" fill="#FBFAF7"/>
+    <circle cx="65.4" cy="42.6" r="1.2" fill="#FBFAF7"/>
+  </g>
+</svg>
